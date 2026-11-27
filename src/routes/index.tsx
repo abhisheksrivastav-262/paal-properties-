@@ -2,6 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Building2, ChevronRight, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { EnquiryForm } from "@/components/enquiry-form";
 import { business } from "@/lib/enquiry";
 import {
   AboutContent,
@@ -88,6 +97,7 @@ export function SitePage({
 }) {
   const [menu, setMenu] = useState(false);
   const [intent, setIntent] = useState("");
+  const [enquiryOpen, setEnquiryOpen] = useState(page === "home");
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) =>
@@ -154,10 +164,9 @@ export function SitePage({
       <main>
         {page === "home" && (
           <HomeContent
-            intent={intent}
             onEnquire={(value) => {
               setIntent(value);
-              document.getElementById("home-enquiry")?.scrollIntoView({ behavior: "smooth" });
+              setEnquiryOpen(true);
             }}
           />
         )}
@@ -171,6 +180,28 @@ export function SitePage({
           </span>
         )}
       </main>
+
+      {page === "home" && (
+        <Dialog open={enquiryOpen} onOpenChange={setEnquiryOpen}>
+          <DialogContent className="welcome-enquiry-dialog">
+            <DialogHeader className="welcome-enquiry-header">
+              <span className="welcome-enquiry-kicker">PAL PROPERTIES &amp; ASSOCIATES</span>
+              <DialogTitle className="welcome-enquiry-title">
+                Welcome to Pal Properties &amp; Associates
+              </DialogTitle>
+              <DialogDescription className="welcome-enquiry-description">
+                अपनी प्रॉपर्टी की जरूरत बताएं। enquiry भरकर WhatsApp पर भेजें।
+              </DialogDescription>
+            </DialogHeader>
+            <EnquiryForm id="home-popup" intent={intent} />
+            <DialogClose asChild>
+              <button type="button" className="welcome-enquiry-skip">
+                अभी नहीं, वेबसाइट देखें
+              </button>
+            </DialogClose>
+          </DialogContent>
+        </Dialog>
+      )}
 
       <footer className="site-footer">
         <div className="page-width footer-grid">

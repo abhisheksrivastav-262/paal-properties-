@@ -311,16 +311,10 @@ function PhotoCard({
   );
 }
 
-export function HomeContent({
-  onEnquire,
-  intent,
-}: {
-  onEnquire: (value: string) => void;
-  intent: string;
-}) {
+export function HomeContent({ onEnquire }: { onEnquire: (value: string) => void }) {
   return (
     <>
-      <section className="hero hero-with-enquiry">
+      <section className="hero">
         <img
           src={photos.hero}
           alt="पूल और खुले बगीचे के साथ आधुनिक लक्ज़री विला"
@@ -330,14 +324,6 @@ export function HomeContent({
         <div className="hero-shade" />
         <div className="hero-content page-width">
           <Eyebrow>PAL PROPERTIES & ASSOCIATES</Eyebrow>
-          <p className="hero-welcome">Welcome to Pal Properties &amp; Associates</p>
-          <div id="home-enquiry" className="hero-enquiry">
-            <div className="hero-enquiry-heading">
-              <span>QUICK PROPERTY ENQUIRY</span>
-              <h2>अपनी जरूरत बताएं, WhatsApp पर भेजें</h2>
-            </div>
-            <EnquiryForm id="primary" intent={intent} />
-          </div>
           <h1>
             दिल्ली NCR में
             <br />
@@ -362,7 +348,13 @@ export function HomeContent({
           <span>
             <MapPin size={15} /> DELHI NCR · REAL ESTATE
           </span>
-          <a href="#home-enquiry">
+          <a
+            href="#home-enquiry"
+            onClick={(event) => {
+              event.preventDefault();
+              onEnquire("");
+            }}
+          >
             EXPLORE THE POSSIBILITIES <ArrowDown size={16} />
           </a>
         </div>

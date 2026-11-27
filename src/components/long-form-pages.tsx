@@ -320,7 +320,7 @@ export function HomeContent({
 }) {
   return (
     <>
-      <section className="hero">
+      <section className="hero hero-with-enquiry">
         <img
           src={photos.hero}
           alt="पूल और खुले बगीचे के साथ आधुनिक लक्ज़री विला"
@@ -330,6 +330,14 @@ export function HomeContent({
         <div className="hero-shade" />
         <div className="hero-content page-width">
           <Eyebrow>PAL PROPERTIES & ASSOCIATES</Eyebrow>
+          <p className="hero-welcome">Welcome to Pal Properties &amp; Associates</p>
+          <div id="home-enquiry" className="hero-enquiry">
+            <div className="hero-enquiry-heading">
+              <span>QUICK PROPERTY ENQUIRY</span>
+              <h2>अपनी जरूरत बताएं, WhatsApp पर भेजें</h2>
+            </div>
+            <EnquiryForm id="primary" intent={intent} />
+          </div>
           <h1>
             दिल्ली NCR में
             <br />
@@ -359,18 +367,6 @@ export function HomeContent({
           </a>
         </div>
         <span className="hero-side">EXCEPTIONAL SPACES. PERSONAL GUIDANCE.</span>
-      </section>
-
-      <section id="home-enquiry" className="enquiry-section long-enquiry">
-        <div className="page-width">
-          <SectionHeading
-            label="A PERSONAL PROPERTY CONVERSATION"
-            title="आपकी प्रॉपर्टी की तलाश यहीं से शुरू होती है"
-          >
-            अपनी जरूरत साझा करें। हमारी टीम WhatsApp पर तैयार संदेश के जरिए आपसे जुड़ सकेगी।
-          </SectionHeading>
-          <EnquiryForm id="primary" intent={intent} />
-        </div>
       </section>
 
       <section className="intro-editorial section-space">

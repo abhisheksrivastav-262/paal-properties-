@@ -1418,6 +1418,151 @@ textarea {
     height: 41px;
   }
 }
+
+/* Keep the welcome and WhatsApp enquiry form together in the first screen. */
+.hero-with-enquiry {
+  height: auto;
+  min-height: max(665px, 100svh);
+  padding-bottom: 92px;
+}
+.hero-with-enquiry .hero-content {
+  padding-top: 56px;
+  padding-bottom: 18px;
+}
+.hero-welcome {
+  color: var(--hero-foreground);
+  font-size: 19px;
+  font-weight: 500;
+  margin: -8px 0 16px;
+}
+.hero-enquiry {
+  width: min(100%, 1040px);
+  padding: 17px 20px 15px;
+  margin-bottom: 20px;
+  color: var(--foreground);
+  background: oklch(0.99 0.004 90 / 0.96);
+  border-top: 3px solid var(--primary);
+  box-shadow: 0 18px 50px oklch(0.08 0.02 255 / 0.2);
+}
+.hero-enquiry-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 11px;
+}
+.hero-enquiry-heading > span {
+  color: var(--muted-foreground);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+}
+.hero-enquiry-heading h2 {
+  color: var(--foreground);
+  font-family: var(--font-hindi);
+  font-size: 16px;
+  font-weight: 600;
+}
+.hero-enquiry .form-grid {
+  gap: 10px 14px;
+}
+.hero-enquiry .form-grid label {
+  font-size: 10px;
+}
+.hero-enquiry input,
+.hero-enquiry select,
+.hero-enquiry textarea {
+  height: 38px;
+  margin-top: 5px;
+  padding: 8px 10px;
+  font-size: 11px;
+}
+.hero-enquiry textarea {
+  min-height: 38px;
+}
+.hero-enquiry .form-bottom {
+  margin-top: 12px;
+}
+.hero-enquiry .form-bottom > span {
+  font-size: 10px;
+}
+.hero-enquiry .form-bottom button {
+  height: 40px;
+}
+.hero-with-enquiry h1 {
+  font-size: 46px;
+  line-height: 1.38;
+}
+@media (max-width: 1100px) {
+  .hero-with-enquiry {
+    height: auto;
+    min-height: max(645px, 100svh);
+  }
+  .hero-with-enquiry .hero-content {
+    padding-top: 48px;
+  }
+  .hero-with-enquiry h1 {
+    font-size: 40px;
+  }
+}
+@media (max-width: 520px) {
+  .hero-with-enquiry {
+    min-height: max(605px, 100svh);
+    padding-bottom: 88px;
+  }
+  .hero-with-enquiry .hero-content {
+    padding-top: 35px;
+  }
+  .hero-welcome {
+    font-size: 16px;
+    margin-bottom: 13px;
+  }
+  .hero-enquiry {
+    padding: 14px 13px 13px;
+    margin-bottom: 18px;
+  }
+  .hero-enquiry-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 9px;
+  }
+  .hero-enquiry .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 10px;
+  }
+  .hero-enquiry .form-grid label {
+    font-size: 9px;
+  }
+  .hero-enquiry input,
+  .hero-enquiry select,
+  .hero-enquiry textarea {
+    height: 36px;
+    padding: 7px 8px;
+    font-size: 10px;
+  }
+  .hero-enquiry .form-bottom {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .hero-enquiry .form-bottom button {
+    width: 100%;
+  }
+  .hero-with-enquiry h1 {
+    font-size: 30px;
+    line-height: 1.45;
+  }
+  .hero-with-enquiry .hero-content > p {
+    margin-top: 12px;
+  }
+  .hero-with-enquiry .hero-actions {
+    margin-top: 15px;
+  }
+  .hero-with-enquiry .trust-badge {
+    margin-top: 16px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
